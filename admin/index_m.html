@@ -148,11 +148,9 @@
             
                 for(let i = 0; i < crs.length; i++) {
                     var loccode = crs[i].properties.code
-                    let polygon = JSON.stringify(crs[i].geometry.coordinates)
-                    let type = JSON.stringify(crs[i].properties.type)
                     let geocodeLocation = crs[i].properties.name
                     let countryFound = crs[i].properties.country
-                    if (checkIfInPoly(polygon)){
+                    if (checkIfInPoly(crs[i].geometry)){
                         locationArray.push(loccode)
                         if (geocodeNameArray.length == 0){
                             geocodeNameArray.push(geocodeLocation)
@@ -190,26 +188,20 @@
             
         }
 
-        function checkIfInPoly(polyData){
-            var polyObject = JSON.parse(polyData)
+        function checkIfInPoly(geometry){
             var myLoc = {
                 "type": "Feature",
                 "geometry": {
                 "type": "Point",
-                "coordinates": [$("#long").val(), $("#lat").val()]
+                "coordinates": [parseFloat($("#long").val()), parseFloat($("#lat").val())]
                 }
             };
-                
 
+            // geometry is a Polygon or a MultiPolygon (regions with islands, e.g. on the coast of Croatia)
             var poly = {
                 "type": "Feature",
                 "properties": {},
-                "geometry": {
-                "type": "Polygon",
-                "coordinates": 
-                polyObject
-                
-                }
+                "geometry": geometry
             };
             
             var isInside = turf.booleanPointInPolygon(myLoc, poly);
