@@ -19,7 +19,37 @@ let parseString = require('xml2js').parseString;
 const stateAttr = require('./lib/stateAttr.js'); // State attribute definitions
 
 const i18nHelper = require(`${__dirname}/lib/i18nHelper`);
-const bent = require('bent');
+const axios = require('axios');
+
+// Maximum time for one HTTP request (connect, response and body together)
+const REQUEST_TIMEOUT_MS = 30_000;
+// The adapter is a scheduled one: a run that hangs blocks all following runs ("already running").
+// So a run must never take longer than this, whatever happens.
+const RUN_WATCHDOG_MS = 4 * 60_000;
+
+/**
+ * Reads the given URL as text
+ *
+ * @param {string} url URL to read
+ * @returns {Promise<string>} body of the response
+ */
+async function getText(url) {
+    try {
+        const response = await axios.get(url, {
+            // timeout of axios only fires if the socket is idle; the signal limits the whole request
+            timeout: REQUEST_TIMEOUT_MS,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+            responseType: 'text',
+            transformResponse: data => data,
+        });
+        return response.data;
+    } catch (err) {
+        if (axios.isCancel(err)) {
+            throw new Error(`no answer within ${REQUEST_TIMEOUT_MS / 1000} seconds`);
+        }
+        throw err;
+    }
+}
 
 const parseCSV = require('csv-parse');
 //const geoCodeJSON = require('./admin/geocodes.json');
@@ -232,7 +262,17 @@ function startAdapter(options) {
 }
 
 function main() {
-    getData();
+    adapter.setTimeout(() => {
+        adapter.log.warn(
+            `Processing took longer than ${RUN_WATCHDOG_MS / 1000} seconds. Stopped until next scheduled run.`,
+        );
+        adapter.terminate ? adapter.terminate(0) : process.exit(0);
+    }, RUN_WATCHDOG_MS);
+
+    getData().catch(err => {
+        adapter.log.error(`Cannot process weather alarms: ${err}`);
+        adapter.terminate ? adapter.terminate(0) : process.exit(0);
+    });
 }
 
 function initialSetup() {
@@ -357,13 +397,14 @@ async function getData() {
 
         adapter.log.debug(`2: Request Atom from ${urlAtom}`);
 
-        const getJSON = bent('string');
         let xmlAtom;
         try {
-            xmlAtom = await getJSON(urlAtom);
+            xmlAtom = await getText(urlAtom);
         } catch (err) {
             adapter.log.warn(`2.1: Atom URL ${urlAtom} not available - error ${err}`);
             adapter.terminate ? adapter.terminate(0) : process.exit(0);
+            // terminate() does not stop this function: without return, all alarms would be deleted below
+            return;
         }
         if (xmlAtom) {
             adapter.log.debug('3: Received Atom');
@@ -438,11 +479,10 @@ async function getData() {
             let awarenesstype = '';
             adapter.log.debug(`6: Request Details from URL ${countURL}: ${urlArray[i].url}`);
 
-            const getJSON1 = bent('string');
             let xmlDetails;
 
             try {
-                xmlDetails = await getJSON1(urlArray[i].url);
+                xmlDetails = await getText(urlArray[i].url);
             } catch (err) {
                 adapter.log.debug(`6.1: Details URL ${urlArray[i].url} not valid any more - error ${err}`);
                 updateError = true;
