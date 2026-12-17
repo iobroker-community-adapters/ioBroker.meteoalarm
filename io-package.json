@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "meteoalarm",
-    "version": "4.0.1",
+    "version": "4.0.2",
     "news": {
+      "4.0.2": {
+        "en": "Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with \"already running\" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes\nFixed: if the feed was not available, the run did not stop and could delete the existing alarms\nFixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)\nReplaced the dependency bent by axios\nAdapter requires node.js >= 22.19.0 now\nAdapter requires admin >= 7.7.22 now",
+        "de": "Behoben: Ein Lauf ohne Antwort von meteoalarm.org lief weiter, und alle folgenden Läufe wurden mit \"already running\" abgelehnt (#131). Anfragen brechen jetzt nach 30 Sekunden ab, ein Lauf wird nach spätestens 4 Minuten beendet\nBehoben: War der Feed nicht verfügbar, lief der Lauf weiter und konnte die vorhandenen Alarme löschen\nBehoben: Der Geocode wurde für Regionen aus mehreren Gebieten nicht gefunden, z. B. an der Küste Kroatiens (#201)\nDie Abhängigkeit bent wurde durch axios ersetzt\nAdapter benötigt jetzt node.js >= 22.19.0\nAdapter benötigt jetzt admin >= 7.7.22",
+        "ru": "Исправлено: запуск, на который не был получен ответ от meteoalarm.org, продолжался, и все последующие запуски отклонялись с пометкой «уже запущен» (#131). Время ожидания запросов истекает через 30 секунд, а запуск останавливается через 4 минуты\nИсправлено: если лента была недоступна, запуск не останавливался и мог удалить существующие сигналы\nИсправлено: геокод не найден для регионов, состоящих из нескольких областей, например на побережье Хорватии (#201)\nЗависимость bent заменена на axios\nТеперь для адаптера требуется файл node.js >= 22.19.0\nДля адаптера теперь требуется admin >= 7.7.22",
+        "pt": "Corrigido: uma corrida sem resposta de meteoalarm.org continuou e todas foram recusadas com “já em execução” (#131). Os pedidos expiram após 30 segundos e a execução é interrompida após 4 minutos\nCorrigido: se o feed não existisse, a execução não parava e excluía os alarmes\nCorrigido: o geocode não foi encontrado em várias áreas, como na costa da Croácia (#201)\nA dependência bent foi substituída por axios\nO adaptador exige node.js >= 22.19.0\nO adaptador agora exige admin >= 7.7.22",
+        "nl": "Opgelost: een run die geen antwoord kreeg van meteoalarm.org bleef draaien, en alle volgende runs werden geweigerd met „Reeds gestart” (#131). Aanvragen verlopen nu na 30 seconden en een run wordt na 4 minuten stopgezet\nOpgelost: als de feed niet beschikbaar was, stopte de run niet en konden de bestaande alarmen worden verwijderd\nOpgelost: de geocode is niet gevonden voor regio's die uit verschillende gebieden bestaan, bijvoorbeeld aan de kust van Kroatië (#201)\nDe afhankelijkheid bent is vervangen door axios\nVoor de adapter is nu node.js >= 22.19.0 nodig\nAdapter vereist nu admin >= 7.7.22",
+        "fr": "Corrigé : meteoalarm.org n'a pas répondu et tous les runs suivants ont été refusés car « déjà en cours » (#131). Les demandes expirent au bout de 30 secondes, et la course s'arrête au bout de 4 minutes\nCorrigé : si le flux n'était pas disponible, l'exécution ne s'arrêtait pas et pouvait supprimer les alarmes existantes\nCorrigé : le géocode était introuvable pour les régions multizones, par exemple sur la côte croate (#201)\nLa dépendance bent a été remplacée par axios\nAdapter nécessite node.js >= 22.19.0\nAdapter nécessite admin >= 7.7.22",
+        "it": "Risolto: una corsa senza risposta da meteoalarm.org continuava e tutte le successive erano rifiutate con «già in corso» (#131). Richiede un timeout dopo 30 secondi e una corsa si ferma dopo 4 minuti\nRisolto: se il feed non era disponibile, non si fermava e poteva eliminare gli allarmi\nRisolto: il geocodice non è stato trovato per più aree, ad esempio sulla costa croata (#201)\nLa dipendenza bent è stata sostituita da axios\nAdapter richiede node.js >= 22.19.0 ora\nAdapter richiede admin >= 7.7.22 ora",
+        "es": "Corregido: se seguía ejecutando una tirada que no recibía respuesta de meteoalarm.org y todas las siguientes se rechazaban con «ya se está ejecutando» (#131). Solicita tiempo de espera a los 30 segundos y la ejecución se detiene a los 4 minutos\nCorregido: si la señal no estaba disponible, la carrera no paraba y podía borrar las alarmas existentes\nCorregido: no se encontró el código geográfico de varias áreas, por ejemplo, en la costa de Croacia (#201)\nSe sustituyó la dependencia bent por axios\nEl adaptador ahora necesita node.js >= 22.19.0\nEl adaptador necesita admin >= 7.7.22 ahora",
+        "pl": "Naprawiono: bieg, który nie otrzymał odpowiedzi od meteoalarm.org, nadal działał, a wszystkie poniższe biegi były odrzucane z „już działa” (#131). Wymaga przekroczenia czasu po 30 sekundach, a bieg zostaje zatrzymany po 4 minutach\nNaprawiono: jeśli kanał nie był dostępny, bieg nie zatrzymał się i mógł usunąć istniejące alarmy\nNaprawiono: nie znaleziono geokodu dla regionów złożonych z kilku obszarów, np. na wybrzeżu Chorwacji (#201)\nZależność bent zastąpiono przez axios\nAdapter wymaga teraz node.js >= 22.19.0\nAdapter wymaga admin >= 7.7.22 teraz",
+        "uk": "Виправлено: запуск, який не отримав відповіді від meteoalarm.org, продовжував працювати, і всі наступні запуски були відмовлені з «вже запущено» (#131). Запитує тайм-аут через 30 секунд зараз, а запуск припиняється через 4 хвилини\nВиправлено: якщо канал був недоступний, запуск не зупинився і міг видалити існуючі тривоги\nВиправлено: геокод не знайдено для регіонів, складених з декількох областей, наприклад, на узбережжі Хорватії (#201)\nЗалежність bent замінено на axios\nАдаптер вимагає node.js >= 22.19.0 зараз\nАдаптер вимагає admin >= 7.7.22 зараз",
+        "zh-cn": "修复：没有得到meteoalarm.org答案的运行继续运行，所有后续运行都因 “已经运行” 而被拒绝 (#131)。现在，请求在 30 秒后超时，运行在 4 分钟后停止\n修复：如果信息源不可用，则运行不会停止并且可能会删除现有警报\n修复：找不到由多个区域组成的区域的地理编码，例如克罗地亚海岸 (#201)\n依赖项 bent 已替换为 axios\n适配器现在需要 node.js >= 22.19.0\n适配器现在需要admin >= 7.7.22"
+      },
       "4.0.1": {
         "en": "Invalid dependency has been removed.\nDependencies have been updated.",
         "de": "Invalide Abhängigkeit wurde entfernt.\nAbhängigkeiten wurden aktualisiert.",
@@ -80,19 +93,6 @@
         "pl": "Łamanie zmian: Przełącz na dane wielokąta",
         "uk": "Зміна розривів: Перемикач даних полігонів",
         "zh-cn": "中断更改 : 切换到多边形数据"
-      },
-      "2.3.7": {
-        "en": "Don't show duplicate warnings twice in HTML widget",
-        "de": "Zeigen Sie keine doppelten Warnungen zweimal in HTML Widget",
-        "ru": "Не показывать повторяющиеся предупреждения дважды в виджете HTML",
-        "pt": "Não mostre avisos duplicados duas vezes no widget HTML",
-        "nl": "Toon geen dubbele waarschuwingen in HTML Widget",
-        "fr": "Ne montrez pas les avertissements doubles dans le widget HTML",
-        "it": "Non mostrare avvisi duplicati due volte in widget HTML",
-        "es": "No mostrar advertencias duplicadas dos veces en widget HTML",
-        "pl": "Don't pokazuje dwa razy większe ostrzeżenia w HTML",
-        "uk": "Не показувати дублікати попередження двічі в HTML віджеті",
-        "zh-cn": "红十字和红新月运动两次发出重复警告"
       }
     },
     "titleLang": {
