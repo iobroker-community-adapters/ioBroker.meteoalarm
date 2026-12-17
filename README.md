@@ -39,10 +39,12 @@ Bell in icon designed by Freepik from www.flaticon.com
 -->
 
 ### **WORK IN PROGRESS**
+- (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes
+- (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
+- (bluefox) Fixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)
+- (bluefox) Replaced the dependency bent by axios
 - (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires admin >= 7.6.17 now
 
 ### 4.0.1 (2025-06-24)
 * (mcm1957) Invalid dependency has been removed.
