@@ -1,7 +1,7 @@
 {
   "name": "iobroker.meteoalarm",
   "version": "4.0.1",
-  "description": "Meteolaram",
+  "description": "Weather alarms from meteoalarm.org for your location",
   "author": "jack_blackson <blacksonj7@gmail.com>",
   "contributors": [
     "iobroker-community-adapters <iobroker-community-adapters@gmx.de>",
@@ -22,47 +22,49 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.3.2",
-    "@sentry/integrations": "^6.17.3",
-    "@sentry/node": "^6.17.3",
-    "@turf/turf": "^6.5.0",
+    "@iobroker/adapter-core": "^3.5.0",
+    "@turf/boolean-point-in-polygon": "^7.5.1",
     "axios": "^1.22.0",
-    "csv-parse": "^4.16.3",
-    "moment": "^2.30.1",
-    "xml2js": "^0.6.0"
+    "moment": "^2.31.0",
+    "xml2js": "^0.6.2"
   },
   "devDependencies": {
-    "@alcalzone/release-script": "^3.8.0",
-    "@alcalzone/release-script-plugin-iobroker": "^3.7.2",
-    "@alcalzone/release-script-plugin-license": "^3.7.0",
-    "@alcalzone/release-script-plugin-manual-review": "^3.7.0",
+    "@alcalzone/release-script": "^5.2.1",
+    "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
+    "@alcalzone/release-script-plugin-license": "^5.2.2",
+    "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@iobroker/adapter-dev": "^1.5.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/testing": "^6.3.4",
-    "@tsconfig/node20": "^20.1.11",
-    "chai": "^4.2.0",
-    "mocha": "^12.0.3"
+    "@iobroker/testing": "^6.3.6",
+    "@iobroker/types": "^7.2.5",
+    "@tsconfig/node22": "^22.0.8",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^22.20.8",
+    "@types/xml2js": "^0.4.14",
+    "typescript": "~6.0.3"
   },
-  "main": "main.js",
+  "main": "build/main.js",
   "files": [
-    "admin{,/!(src)/**}/!(tsconfig|tsconfig.*|.eslintrc).{json,json5}",
-    "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}",
-    "lib/",
-    "www/",
+    "build/",
+    "admin/",
     "meteoalarm/",
     "io-package.json",
-    "LICENSE",
-    "main.js"
+    "LICENSE"
   ],
   "scripts": {
-    "test:js": "mocha --config test/mocharc.custom.json \"{!(node_modules|test)/**/*.test.js,*.test.js,test/**/test!(PackageFiles|Startup).js}\"",
-    "test:package": "mocha test/package --exit",
-    "test:integration": "mocha test/integration --exit",
-    "test": "npm run test:js && npm run test:package",
-    "check": "tsc --noEmit -p tsconfig.check.json",
-    "lint": "eslint -c eslint.config.mjs .",
-    "translate": "translate-adapter",
-    "release": "release-script"
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint -c eslint.config.mjs",
+    "translate": "translate-adapter -b admin/i18n/en.json",
+    "test:package": "mocha test/packageFiles --exit",
+    "test:integration": "mocha test/integrationAdapter --exit",
+    "test": "npm run test:package",
+    "release": "release-script --noPush -y",
+    "release-patch": "release-script patch --yes",
+    "release-minor": "release-script minor --yes",
+    "release-major": "release-script major --yes",
+    "update-packages": "npx npm-check-updates --upgrade"
   },
   "bugs": {
     "url": "https://github.com/iobroker-community-adapters/ioBroker.meteoalarm/issues"

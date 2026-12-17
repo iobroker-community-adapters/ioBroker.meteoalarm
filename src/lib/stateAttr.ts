@@ -1,4 +1,30 @@
-const stateAttrb = {
+// Attributes of the states created for every alarm below alarms.<identifier>
+export interface StateAttribute {
+    name: string;
+    type: ioBroker.CommonType;
+    role: string;
+    write?: boolean;
+    unit?: string;
+}
+
+export type AlarmStateName =
+    | 'event'
+    | 'headline'
+    | 'color'
+    | 'icon'
+    | 'level'
+    | 'levelText'
+    | 'type'
+    | 'typeText'
+    | 'description'
+    | 'sender'
+    | 'effective'
+    | 'expires'
+    | 'link'
+    | 'updateIdentifier'
+    | 'sent';
+
+export const stateAttr: Record<AlarmStateName, StateAttribute> = {
     event: {
         name: 'Event',
         type: 'string',
@@ -75,5 +101,3 @@ const stateAttrb = {
         role: 'value.datetime',
     },
 };
-
-module.exports = stateAttrb;
