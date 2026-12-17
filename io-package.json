@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "meteoalarm",
-    "version": "4.0.2",
+    "version": "5.0.0",
     "news": {
+      "5.0.0": {
+        "en": "The adapter was rewritten in TypeScript and the settings use JsonConfig now\nChanged: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button \"Load geocode\" is gone\nThe states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value\nRemoved the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used",
+        "de": "Der Adapter wurde in TypeScript neu geschrieben, die Einstellungen nutzen jetzt JsonConfig\nGeändert: Die Position kann auf einer Karte gewählt werden, und der Adapter bestimmt die Meteoalarm-Region(en) der Position nach dem Speichern selbst - der Button „Geocode laden“ entfällt\nDie States htmlToday, JSON, link, location, color, lastUpdate und notification haben die Rollen html, json, text.url und text statt value\nDie Abhängigkeiten csv-parse, @turf/turf und @sentry/* wurden entfernt; das Sentry-Plugin des js-controllers wird verwendet",
+        "ru": "Адаптер переписан на TypeScript, настройки теперь используют JsonConfig\nИзменено: позицию можно выбрать на карте, а адаптер после сохранения сам определяет регион(ы) meteoalarm для этой позиции - кнопка «Загрузите геокод» удалена\nСостояния htmlToday, JSON, link, location, color, lastUpdate и notification имеют роли html, json, text.url и text вместо value\nУдалены зависимости csv-parse, @turf/turf и @sentry/*; используется плагин Sentry из js-controller",
+        "pt": "O adaptador foi reescrito em TypeScript e as configurações agora usam JsonConfig\nAlterado: a posição pode ser escolhida em um mapa, e o adaptador determina sozinho a(s) região(ões) do meteoalarm da posição depois de salvar - o botão \"Carregar geocódigo\" foi removido\nOs estados htmlToday, JSON, link, location, color, lastUpdate e notification têm os papéis html, json, text.url e text em vez de value\nRemovidas as dependências csv-parse, @turf/turf e @sentry/*; é usado o plugin Sentry do js-controller",
+        "nl": "De adapter is herschreven in TypeScript en de instellingen gebruiken nu JsonConfig\nGewijzigd: de positie kan op een kaart worden gekozen, en de adapter bepaalt na het opslaan zelf de meteoalarm-regio('s) van de positie - de knop \"Geocode laden\" is verdwenen\nDe states htmlToday, JSON, link, location, color, lastUpdate en notification hebben de rollen html, json, text.url en text in plaats van value\nDe afhankelijkheden csv-parse, @turf/turf en @sentry/* zijn verwijderd; de Sentry-plug-in van js-controller wordt gebruikt",
+        "fr": "L'adaptateur a été réécrit en TypeScript et les paramètres utilisent désormais JsonConfig\nModifié : la position peut être choisie sur une carte, et l'adaptateur détermine lui-même la ou les régions meteoalarm de la position après l'enregistrement - le bouton « Charger le géocodage » a disparu\nLes états htmlToday, JSON, link, location, color, lastUpdate et notification ont les rôles html, json, text.url et text au lieu de value\nSuppression des dépendances csv-parse, @turf/turf et @sentry/* ; le plugin Sentry de js-controller est utilisé",
+        "it": "L'adattatore è stato riscritto in TypeScript e le impostazioni ora usano JsonConfig\nModificato: la posizione può essere scelta su una mappa, e l'adattatore determina da solo la regione o le regioni meteoalarm della posizione dopo il salvataggio - il pulsante \"Carica il geocodice\" è stato rimosso\nGli stati htmlToday, JSON, link, location, color, lastUpdate e notification hanno i ruoli html, json, text.url e text invece di value\nRimosse le dipendenze csv-parse, @turf/turf e @sentry/*; viene usato il plugin Sentry di js-controller",
+        "es": "El adaptador se reescribió en TypeScript y la configuración ahora usa JsonConfig\nCambiado: la posición se puede elegir en un mapa, y el adaptador determina por sí mismo la(s) región(es) de meteoalarm de la posición después de guardar - el botón «Cargar código geográfico» ya no existe\nLos estados htmlToday, JSON, link, location, color, lastUpdate y notification tienen los roles html, json, text.url y text en lugar de value\nSe eliminaron las dependencias csv-parse, @turf/turf y @sentry/*; se usa el plugin Sentry de js-controller",
+        "pl": "Adapter został przepisany w TypeScript, a ustawienia używają teraz JsonConfig\nZmieniono: pozycję można wybrać na mapie, a adapter po zapisaniu sam określa region(y) meteoalarm dla tej pozycji - przycisk „Załaduj Geokod” został usunięty\nStany htmlToday, JSON, link, location, color, lastUpdate i notification mają role html, json, text.url i text zamiast value\nUsunięto zależności csv-parse, @turf/turf i @sentry/*; używana jest wtyczka Sentry z js-controller",
+        "uk": "Адаптер переписано на TypeScript, налаштування тепер використовують JsonConfig\nЗмінено: позицію можна вибрати на карті, а адаптер після збереження сам визначає регіон(и) meteoalarm для цієї позиції - кнопку «Завантажте геокод» видалено\nСтани htmlToday, JSON, link, location, color, lastUpdate і notification мають ролі html, json, text.url і text замість value\nВидалено залежності csv-parse, @turf/turf і @sentry/*; використовується плагін Sentry з js-controller",
+        "zh-cn": "适配器已用 TypeScript 重写，设置现在使用 JsonConfig\n已更改：可以在地图上选择位置，保存后适配器会自行确定该位置所属的 meteoalarm 区域 - “加载地理编码”按钮已移除\n状态 htmlToday、JSON、link、location、color、lastUpdate 和 notification 的角色由 value 改为 html、json、text.url 和 text\n移除了依赖 csv-parse、@turf/turf 和 @sentry/*；改用 js-controller 的 Sentry 插件"
+      },
       "4.0.2": {
         "en": "Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with \"already running\" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes\nFixed: if the feed was not available, the run did not stop and could delete the existing alarms\nFixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)\nReplaced the dependency bent by axios\nAdapter requires node.js >= 22.19.0 now\nAdapter requires admin >= 7.7.22 now",
         "de": "Behoben: Ein Lauf ohne Antwort von meteoalarm.org lief weiter, und alle folgenden Läufe wurden mit \"already running\" abgelehnt (#131). Anfragen brechen jetzt nach 30 Sekunden ab, ein Lauf wird nach spätestens 4 Minuten beendet\nBehoben: War der Feed nicht verfügbar, lief der Lauf weiter und konnte die vorhandenen Alarme löschen\nBehoben: Der Geocode wurde für Regionen aus mehreren Gebieten nicht gefunden, z. B. an der Küste Kroatiens (#201)\nDie Abhängigkeit bent wurde durch axios ersetzt\nAdapter benötigt jetzt node.js >= 22.19.0\nAdapter benötigt jetzt admin >= 7.7.22",
@@ -80,19 +93,6 @@
         "pl": "Małe poprawki",
         "uk": "Маленькі виправлення",
         "zh-cn": "小错误修正"
-      },
-      "3.0.0": {
-        "en": "Breaking change: Switch to polygon data",
-        "de": "Große Änderung: Umschalten auf Polygondaten",
-        "ru": "Перерыв: Переключение на данные полигона",
-        "pt": "Mudança de ruptura: Mudar para dados de polígono",
-        "nl": "Verandering: Omschakelen naar veelhoekgegevens",
-        "fr": "Briser le changement : Passer aux données polygonales",
-        "it": "Cambiamento di rottura: Passare ai dati del poligono",
-        "es": "Cambio de ruptura: Cambiar a datos de polígono",
-        "pl": "Łamanie zmian: Przełącz na dane wielokąta",
-        "uk": "Зміна розривів: Перемикач даних полігонів",
-        "zh-cn": "中断更改 : 切换到多边形数据"
       }
     },
     "titleLang": {

@@ -38,7 +38,7 @@ Bell in icon designed by Freepik from www.flaticon.com
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 5.0.0 (2026-12-17)
 - (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
 - (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
 - (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
@@ -65,10 +65,6 @@ Bell in icon designed by Freepik from www.flaticon.com
 ### 3.0.3 (2024-08-11)
 * (jack-blackson) Updated repositories
 * (jack-blackson) Small adjustments in package settings
-
-### 3.0.2 (2024-02-24)
-* (jack-blackson) Bugfix for notification text - missing space
-* (jack-blackson) Bugfix for notification text - fix to just show "warning level in words" in the notification if it is ticked in the setup
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
