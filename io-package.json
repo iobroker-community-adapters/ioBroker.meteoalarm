@@ -144,10 +144,11 @@
     "schedule": "*/10 * * * *",
     "type": "weather",
     "compact": true,
+    "nogit": true,
     "connectionType": "cloud",
     "dataSource": "poll",
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "dependencies": [
       {
@@ -210,15 +211,22 @@
     ]
   },
   "native": {
-    "interval": 120000,
-    "pathXML": "",
+    "lat": "",
+    "long": "",
+    "geocode": "",
+    "geocodeLocation": "",
+    "geocodeCountry": "",
+    "geocodeFor": "",
+    "noBackgroundColor": false,
+    "whiteIcons": false,
+    "noIcons": false,
+    "dayInWords": false,
+    "imageSize": "1",
     "warningColorLevel1": "#01DF3A",
     "warningColorLevel2": "#FEFE04",
     "warningColorLevel3": "#FECA36",
     "warningColorLevel4": "#FD0204",
-    "country": "",
-    "region": "",
-    "imageSize": 1,
+    "warningLevelSetupGeneral": "0",
     "warningType1": true,
     "warningType2": true,
     "warningType3": true,
@@ -231,6 +239,20 @@
     "warningType10": true,
     "warningType12": true,
     "warningType13": true,
+    "notificationsType": "None",
+    "telegramInstanz": "",
+    "mailInstanz": "",
+    "mailAddress": "",
+    "pushInstanz": "",
+    "signalInstanz": "",
+    "synoInstanz": "",
+    "SynoChannel": "",
+    "showLocation": false,
+    "levelInWords": false,
+    "noDetails": false,
+    "noWarningsNotification": false,
+    "levelType": "Kreise",
+    "warningLevelSetupNotification": "0",
     "warningType1Notification": true,
     "warningType2Notification": true,
     "warningType3Notification": true,
@@ -242,11 +264,7 @@
     "warningType9Notification": true,
     "warningType10Notification": true,
     "warningType12Notification": true,
-    "warningType13Notification": true,
-    "notificationsType": "None",
-    "levelType": "Kreise",
-    "warningLevelSetupGeneral": "0",
-    "warningLevelSetupNotification": "0"
+    "warningType13Notification": true
   },
   "objects": [],
   "instanceObjects": [
@@ -265,7 +283,7 @@
       "common": {
         "name": "RSS Feed Link",
         "type": "string",
-        "role": "value",
+        "role": "text.url",
         "read": true,
         "write": false,
         "def": ""
@@ -278,7 +296,7 @@
       "common": {
         "name": "HTML Widget",
         "type": "string",
-        "role": "value",
+        "role": "html",
         "read": true,
         "write": false,
         "def": ""
@@ -291,7 +309,7 @@
       "common": {
         "name": "Last Data Update",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -304,7 +322,7 @@
       "common": {
         "name": "Notification Datapoint",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -317,7 +335,7 @@
       "common": {
         "name": "Alarms in JSON Format",
         "type": "string",
-        "role": "value",
+        "role": "json",
         "read": true,
         "write": false,
         "def": ""
@@ -343,7 +361,7 @@
       "common": {
         "name": "Overall Alarm Color",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -369,7 +387,7 @@
       "common": {
         "name": "Location",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""

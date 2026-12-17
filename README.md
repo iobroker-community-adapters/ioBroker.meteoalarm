@@ -16,7 +16,7 @@ DISCLAIMER: Time delays between this website and the www.meteoalarm.org website 
 The developer can't guarantee that the warnings are handled in time or that there are errors and problems that lead to not handling warnings at all!
 
 ## How to use it
-Choose your country, and afterwards the region you want the warnings for. If you are unsure what your region name is, please go to https://meteoalarm.org and try to find it on the map. 
+Enter the position you want the warnings for, or click on the map in the settings. The adapter finds the meteoalarm region(s) of the position by itself. If no region is found, please go to https://meteoalarm.org and check if your location is shown on the map.
 
 [English description](docs/en/meteoalarm.md)
 
@@ -37,6 +37,12 @@ Bell in icon designed by Freepik from www.flaticon.com
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
+- (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
+- (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
+- (bluefox) Removed the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
 
 ### 4.0.2 (2026-12-17)
 - (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes

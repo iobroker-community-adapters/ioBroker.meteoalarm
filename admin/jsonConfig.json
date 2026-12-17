@@ -1,0 +1,1181 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "_tabLocation": {
+            "type": "panel",
+            "label": "Alarm Location",
+            "items": {
+                "_headerLocation": {
+                    "type": "header",
+                    "text": "Choose your alarm location",
+                    "size": 3,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_position": {
+                    "type": "coordinates",
+                    "label": "Position of the alarm location",
+                    "help": "Enter the position, take it from the system settings or click on the map. The adapter finds the meteoalarm region(s) of the position by itself.",
+                    "latitudeName": "lat",
+                    "longitudeName": "long",
+                    "map": true,
+                    "mapHeight": 400,
+                    "mapZoom": 9,
+                    "mapStyle": "auto",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "geocodeLocation": {
+                    "type": "text",
+                    "label": "Region(s) of the alarm location",
+                    "readOnly": true,
+                    "newLine": true,
+                    "hidden": "data.geocodeFor !== data.lat + ',' + data.long || !data.geocodeLocation",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_regionsPending": {
+                    "type": "staticText",
+                    "text": "The region(s) of this position will be determined by the adapter at its next run.",
+                    "newLine": true,
+                    "hidden": "!(data.geocodeFor !== data.lat + ',' + data.long) || !data.lat || !data.long",
+                    "style": {
+                        "fontStyle": "italic"
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_regionsMissing": {
+                    "type": "staticText",
+                    "text": "No meteoalarm region was found for this position. Please check if your location is shown on the map at meteoalarm.org.",
+                    "newLine": true,
+                    "hidden": "data.geocodeFor !== data.lat + ',' + data.long || !!data.geocodeLocation || !data.lat || !data.long",
+                    "style": {
+                        "color": "#f44336"
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "geocode": {
+                    "type": "text",
+                    "hidden": true,
+                    "label": "geocode",
+                    "noTranslation": true
+                },
+                "geocodeCountry": {
+                    "type": "text",
+                    "hidden": true,
+                    "label": "geocodeCountry",
+                    "noTranslation": true
+                },
+                "geocodeFor": {
+                    "type": "text",
+                    "hidden": true,
+                    "label": "geocodeFor",
+                    "noTranslation": true
+                }
+            }
+        },
+        "_tabWidget": {
+            "type": "panel",
+            "label": "Appearance",
+            "items": {
+                "_headerWidget": {
+                    "type": "header",
+                    "text": "Adjust appearance of the HTML widget",
+                    "size": 3,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "noBackgroundColor": {
+                    "type": "checkbox",
+                    "label": "No background color in HTML widget",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "whiteIcons": {
+                    "type": "checkbox",
+                    "label": "White icons for widgets",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "noIcons": {
+                    "type": "checkbox",
+                    "label": "Don't show icon in HTML widget",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "dayInWords": {
+                    "type": "checkbox",
+                    "label": "Today instead of weekday",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "imageSize": {
+                    "type": "select",
+                    "label": "Select icon size in HTML widget",
+                    "newLine": true,
+                    "options": [
+                        {
+                            "value": "0",
+                            "label": "Small"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Medium"
+                        },
+                        {
+                            "value": "2",
+                            "label": "Large"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "_headerColors": {
+                    "type": "header",
+                    "text": "Define colors for the HTML widget Background and the color objects",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "warningColorLevel1": {
+                    "type": "color",
+                    "label": "No warning",
+                    "noClearButton": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "warningColorLevel2": {
+                    "type": "color",
+                    "label": "Potentially dangerous",
+                    "noClearButton": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "warningColorLevel3": {
+                    "type": "color",
+                    "label": "Dangerous",
+                    "noClearButton": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "warningColorLevel4": {
+                    "type": "color",
+                    "label": "Very dangerous",
+                    "noClearButton": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                }
+            }
+        },
+        "_tabAlarmTypes": {
+            "type": "panel",
+            "label": "Alarm types",
+            "items": {
+                "_headerLevels": {
+                    "type": "header",
+                    "text": "Choose the alarm levels you want to monitor",
+                    "size": 3,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "warningLevelSetupGeneral": {
+                    "type": "select",
+                    "label": "Warning level for widget and JSON",
+                    "options": [
+                        {
+                            "value": "0",
+                            "label": "All warning levels"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Only level 3 and higher"
+                        },
+                        {
+                            "value": "2",
+                            "label": "Only level 4"
+                        }
+                    ],
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "_headerTypes": {
+                    "type": "header",
+                    "text": "Choose alarm types that should be tracked (Widget & JSON)",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_icon1": {
+                    "type": "staticImage",
+                    "src": "icons/black/t1.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType1": {
+                    "type": "checkbox",
+                    "label": "Wind",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon2": {
+                    "type": "staticImage",
+                    "src": "icons/black/t2.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType2": {
+                    "type": "checkbox",
+                    "label": "Snow and ice",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon3": {
+                    "type": "staticImage",
+                    "src": "icons/black/t3.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType3": {
+                    "type": "checkbox",
+                    "label": "Lightning and thunder",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon4": {
+                    "type": "staticImage",
+                    "src": "icons/black/t4.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType4": {
+                    "type": "checkbox",
+                    "label": "Fog",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon5": {
+                    "type": "staticImage",
+                    "src": "icons/black/t5.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType5": {
+                    "type": "checkbox",
+                    "label": "High temperature",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon6": {
+                    "type": "staticImage",
+                    "src": "icons/black/t6.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType6": {
+                    "type": "checkbox",
+                    "label": "Low temperature",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon7": {
+                    "type": "staticImage",
+                    "src": "icons/black/t7.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType7": {
+                    "type": "checkbox",
+                    "label": "Coast event",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon8": {
+                    "type": "staticImage",
+                    "src": "icons/black/t8.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType8": {
+                    "type": "checkbox",
+                    "label": "Forest fire",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon9": {
+                    "type": "staticImage",
+                    "src": "icons/black/t9.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType9": {
+                    "type": "checkbox",
+                    "label": "Avalanche",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon10": {
+                    "type": "staticImage",
+                    "src": "icons/black/t10.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType10": {
+                    "type": "checkbox",
+                    "label": "Rain",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon12": {
+                    "type": "staticImage",
+                    "src": "icons/black/t12.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType12": {
+                    "type": "checkbox",
+                    "label": "Flood",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon13": {
+                    "type": "staticImage",
+                    "src": "icons/black/t13.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType13": {
+                    "type": "checkbox",
+                    "label": "Rain flood",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                }
+            }
+        },
+        "_tabNotifications": {
+            "type": "panel",
+            "label": "Notifications",
+            "items": {
+                "_headerNotifications": {
+                    "type": "header",
+                    "text": "Notifications type",
+                    "size": 3,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "notificationsType": {
+                    "type": "select",
+                    "label": "Notifications type",
+                    "newLine": true,
+                    "options": [
+                        {
+                            "value": "None",
+                            "label": "None"
+                        },
+                        {
+                            "value": "Telegram",
+                            "label": "Telegram",
+                            "noTranslation": true
+                        },
+                        {
+                            "value": "Mail",
+                            "label": "E-Mail",
+                            "noTranslation": true
+                        },
+                        {
+                            "value": "Pushover",
+                            "label": "Pushover",
+                            "noTranslation": true
+                        },
+                        {
+                            "value": "Signal",
+                            "label": "Signal",
+                            "noTranslation": true
+                        },
+                        {
+                            "value": "SynoChat",
+                            "label": "SynoChat",
+                            "noTranslation": true
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "telegramInstanz": {
+                    "type": "instance",
+                    "adapter": "telegram",
+                    "label": "Choose instance",
+                    "hidden": "data.notificationsType !== 'Telegram'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "mailInstanz": {
+                    "type": "instance",
+                    "adapter": "email",
+                    "label": "Choose instance",
+                    "hidden": "data.notificationsType !== 'Mail'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "mailAddress": {
+                    "type": "text",
+                    "label": "Insert e-mail address (comma separated)",
+                    "hidden": "data.notificationsType !== 'Mail'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "pushInstanz": {
+                    "type": "instance",
+                    "adapter": "pushover",
+                    "label": "Choose instance",
+                    "hidden": "data.notificationsType !== 'Pushover'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "signalInstanz": {
+                    "type": "instance",
+                    "adapter": "signal-cmb",
+                    "label": "Choose instance",
+                    "hidden": "data.notificationsType !== 'Signal'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "synoInstanz": {
+                    "type": "instance",
+                    "adapter": "synochat",
+                    "label": "Choose instance",
+                    "hidden": "data.notificationsType !== 'SynoChat'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "SynoChannel": {
+                    "type": "text",
+                    "label": "SynoChat Channel Name",
+                    "hidden": "data.notificationsType !== 'SynoChat'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "_headerSettings": {
+                    "type": "header",
+                    "text": "Notification settings",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "showLocation": {
+                    "type": "checkbox",
+                    "label": "Show location",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "levelInWords": {
+                    "type": "checkbox",
+                    "label": "Warning level in words",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "noDetails": {
+                    "type": "checkbox",
+                    "label": "No details",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "noWarningsNotification": {
+                    "type": "checkbox",
+                    "label": "Send \"No warnings\"",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "levelType": {
+                    "type": "select",
+                    "label": "Warning level style",
+                    "newLine": true,
+                    "options": [
+                        {
+                            "value": "None",
+                            "label": "None"
+                        },
+                        {
+                            "value": "Rufezeichen",
+                            "label": "❗❗❗",
+                            "noTranslation": true
+                        },
+                        {
+                            "value": "Kreise",
+                            "label": "🟢 🟡 🟠 🔴",
+                            "noTranslation": true
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                }
+            }
+        },
+        "_tabNotificationFilter": {
+            "type": "panel",
+            "label": "Notification filter",
+            "items": {
+                "_headerLevelsNotification": {
+                    "type": "header",
+                    "text": "Choose the alarm levels you want to be notified",
+                    "size": 3,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "warningLevelSetupNotification": {
+                    "type": "select",
+                    "label": "Warning level for notifications",
+                    "options": [
+                        {
+                            "value": "0",
+                            "label": "All warning levels"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Only level 3 and higher"
+                        },
+                        {
+                            "value": "2",
+                            "label": "Only level 4"
+                        }
+                    ],
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 3
+                },
+                "_headerTypesNotification": {
+                    "type": "header",
+                    "text": "Choose alarm types you would like to be notified",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_icon1Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t1.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType1Notification": {
+                    "type": "checkbox",
+                    "label": "Wind",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon2Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t2.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType2Notification": {
+                    "type": "checkbox",
+                    "label": "Snow and ice",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon3Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t3.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType3Notification": {
+                    "type": "checkbox",
+                    "label": "Lightning and thunder",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon4Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t4.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType4Notification": {
+                    "type": "checkbox",
+                    "label": "Fog",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon5Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t5.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType5Notification": {
+                    "type": "checkbox",
+                    "label": "High temperature",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon6Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t6.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType6Notification": {
+                    "type": "checkbox",
+                    "label": "Low temperature",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon7Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t7.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType7Notification": {
+                    "type": "checkbox",
+                    "label": "Coast event",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon8Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t8.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType8Notification": {
+                    "type": "checkbox",
+                    "label": "Forest fire",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon9Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t9.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType9Notification": {
+                    "type": "checkbox",
+                    "label": "Avalanche",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon10Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t10.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType10Notification": {
+                    "type": "checkbox",
+                    "label": "Rain",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon12Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t12.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType12Notification": {
+                    "type": "checkbox",
+                    "label": "Flood",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_icon13Notification": {
+                    "type": "staticImage",
+                    "src": "icons/black/t13.png",
+                    "newLine": false,
+                    "style": {
+                        "width": 28,
+                        "height": 28,
+                        "padding": 2,
+                        "backgroundColor": "#fff",
+                        "borderRadius": 4,
+                        "marginTop": 8
+                    },
+                    "xs": 2,
+                    "sm": 1,
+                    "md": 1,
+                    "lg": 1,
+                    "xl": 1
+                },
+                "warningType13Notification": {
+                    "type": "checkbox",
+                    "label": "Rain flood",
+                    "xs": 10,
+                    "sm": 5,
+                    "md": 3,
+                    "lg": 2,
+                    "xl": 2
+                }
+            }
+        }
+    }
+}
