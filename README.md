@@ -39,13 +39,16 @@ Bell in icon designed by Freepik from www.flaticon.com
 -->
 
 ### **WORK IN PROGRESS**
-- (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes
-- (bluefox) Fixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)
-- (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
 - (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
 - (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
 - (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
-- (bluefox) Removed the dependencies bent, csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
+- (bluefox) Removed the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
+
+### 4.0.2 (2026-12-17)
+- (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes
+- (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
+- (bluefox) Fixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)
+- (bluefox) Replaced the dependency bent by axios
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires admin >= 7.7.22 now
 
@@ -66,10 +69,6 @@ Bell in icon designed by Freepik from www.flaticon.com
 ### 3.0.2 (2024-02-24)
 * (jack-blackson) Bugfix for notification text - missing space
 * (jack-blackson) Bugfix for notification text - fix to just show "warning level in words" in the notification if it is ticked in the setup
-
-### 3.0.1 (2024-02-29)
-* (jack-blackson) Bugfix for location names
-* (jack-blackson) Removed necessity to choose country, this is now automatically detected
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

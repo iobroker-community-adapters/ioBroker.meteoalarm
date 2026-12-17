@@ -1,6 +1,6 @@
 {
   "name": "iobroker.meteoalarm",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Weather alarms from meteoalarm.org for your location",
   "author": "jack_blackson <blacksonj7@gmail.com>",
   "contributors": [
