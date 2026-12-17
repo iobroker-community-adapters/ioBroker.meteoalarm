@@ -5,6 +5,11 @@ Am einfachsten fügst du es zu deinem Vis hinzu, indem du das Widget basic - htm
 
 # Einstellungen
 
+## Alarmstandort
+Die Position des Alarmstandorts (Breiten- und Längengrad) eingeben, aus den Systemeinstellungen übernehmen oder auf die Karte klicken.
+Nach dem Speichern ermittelt der Adapter die Meteoalarm-Region(en) der Position selbst und zeigt sie in den Einstellungen an.
+Wird keine Region gefunden, bitte prüfen, ob der Standort auf der Karte von https://meteoalarm.org angezeigt wird.
+
 ## Einstellungen
 "Keine Hintergrundfarbe im HTML Widget": 
 Möglichkeit, das HTML-Widget ohne Hintergrundfarbe zu verwenden (z. B. wenn Sie das Farbobjekt verwenden möchten, um das gesamte Widget zu füllen, nicht nur das HTML-Widget)
