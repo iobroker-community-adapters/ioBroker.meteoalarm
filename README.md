@@ -44,6 +44,7 @@ Bell in icon designed by Freepik from www.flaticon.com
 - (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
 - (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
 - (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
+- (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
 - (bluefox) Removed the dependencies bent, csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires admin >= 7.7.22 now

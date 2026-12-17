@@ -65,7 +65,7 @@ Safety nets: every HTTP request has a 30 s limit (axios `timeout` for an idle so
 - `createPolyDataString()` drops the last pair of a CAP polygon and repeats the one before; the CAP polygon is closed, so the shape stays the same. `checkIfInPoly()` closes the ring again, because turf 7 throws for open rings (turf 6 closed them itself).
 - `native.geocode` is a comma separated **string** ("AT002,AT801"), `imageSize` and the level setups are strings ("0", "1", "2") — that is how the old admin page stored them.
 - In `sendNotification()`, the second Telegram format is never used (`notificationsType` is always set there).
-- The `alarms.<id>.*` states use role `value` for strings; the instance objects in `io-package.json` too.
+- The `alarms.<id>.*` states (`src/lib/stateAttr.ts`) use role `value` for strings. The instance states in `io-package.json` have fitting roles (`html`, `json`, `text`, `text.url`); js-controller extends them at every start, so a role change there reaches existing installations.
 
 ## Conventions
 

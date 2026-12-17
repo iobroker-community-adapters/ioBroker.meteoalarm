@@ -283,7 +283,7 @@
       "common": {
         "name": "RSS Feed Link",
         "type": "string",
-        "role": "value",
+        "role": "text.url",
         "read": true,
         "write": false,
         "def": ""
@@ -296,7 +296,7 @@
       "common": {
         "name": "HTML Widget",
         "type": "string",
-        "role": "value",
+        "role": "html",
         "read": true,
         "write": false,
         "def": ""
@@ -309,7 +309,7 @@
       "common": {
         "name": "Last Data Update",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -322,7 +322,7 @@
       "common": {
         "name": "Notification Datapoint",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -335,7 +335,7 @@
       "common": {
         "name": "Alarms in JSON Format",
         "type": "string",
-        "role": "value",
+        "role": "json",
         "read": true,
         "write": false,
         "def": ""
@@ -361,7 +361,7 @@
       "common": {
         "name": "Overall Alarm Color",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
@@ -387,7 +387,7 @@
       "common": {
         "name": "Location",
         "type": "string",
-        "role": "value",
+        "role": "text",
         "read": true,
         "write": false,
         "def": ""
