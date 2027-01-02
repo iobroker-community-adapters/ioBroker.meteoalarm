@@ -89,7 +89,7 @@ const translations: Record<I18nKey, Partial<Record<ioBroker.Languages, string>> 
         es: 'Viento',
         pl: 'Wiatr',
         uk: 'Вітер',
-        'zh-cn': '大风',
+        'zh-cn': '风',
     },
     typeDesc2: {
         en: 'Snow and ice',
