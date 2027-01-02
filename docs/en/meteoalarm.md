@@ -5,31 +5,31 @@ The easiest way to add it to your vis is by using the widget basic - html, and t
 
 # Setup
 
-## Alarm location
+## Alarm Location
 Enter the position of your alarm location (latitude and longitude), take it from the system settings or click on the map.
 After saving, the adapter finds the meteoalarm region(s) of the position by itself and shows them in the settings.
 If no region is found, please check if your location is shown on the map at https://meteoalarm.org.
 
 ## Settings
-"No Background Color in HTML Widget": 
+"No background color in HTML widget": 
 Ability to use the HTML Widget without background color (e.g. if you want to use the color object to fill your whole widget, not just the html widget).
 
-"Use white icons": 
+"White icons for widgets": 
 Use white icons instead of black ones.
 
-"Icons": 
+"Select icon size in HTML widget": 
 Define the size of the icon in the HTML widget.
 
-"No symbols in widget":
-Don't use the symbol in the HTML widget. You can still access it in the objects. This is usefill if you want to show the icon seperatly from the widget - e.g. in a bigger size.
+"Don't show icon in HTML widget":
+Don't use the icon in the HTML widget. You can still access it in the objects. This is useful if you want to show the icon separately from the widget - e.g. in a bigger size.
 
-"Today instead of Weekday"
-Show in the header of the widget instead of the weekday "today", "tomorrow" or "yesterday.
+"Today/tomorrow/yesterday instead of weekday"
+Show in the header of the widget instead of the weekday "today", "tomorrow" or "yesterday".
 
-"Define Warning colors": 
-Ability to define the colors for the various alarm levels in HEX code. Used for HTML widget and also for the color object to manually assign it to another widget
+"Colors of the warning levels (HTML widget background and "color" states)": 
+Ability to define the colors for the various alarm levels in HEX code. Used for the HTML widget background and also for the "color" states to manually assign it to another widget
 
-## Alarm Types Setup
+## Alarm types
 Here you can define which alarm levels and alarm types are tracked. This has an effect on the alarm objects, on the HTML widget and on the JSON object.
 
 ## Notifications
@@ -42,15 +42,15 @@ It is possible to let the adapter send you the notifications by mail, telegram, 
 * Synochat
 
 Available Settings:
-* Show Location: If this setting is activated, the location name is added to the notification
-* Warning Level in Words: Add the warning level in words additionally to the warning symbols
-* No details: Don't add the description of the warning to the notification - e.g. for Alexa
-* Send "no warnings": Send a notification if all alarms are ended and there is no warning at the moment
-* Warning Level Symbols: Choose what symbols should be added to the notification
+* Show region: If this setting is activated, the region name(s) are added to the notification
+* Warning level as text (e.g. "Warning level 3/4"): Add the text "Warning level N/4" in addition to the warning symbols
+* Without warning description: Don't add the description of the warning to the notification - e.g. for Alexa
+* Send "All weather warnings lifted": Send this notification when all alarms have ended and there is no warning at the moment
+* Warning level style: Choose what symbols should be added to the notification
 
 
-## Notification Alarm Types
-Here you can define which alarm levels and types are used for the notifications. Important: if a level or type is not tracked in the "Alarm Types" setup, then you can not track it in the notifications.
+## Notification filter
+Here you can define which alarm levels and types are used for the notifications. Important: if a level or type is not tracked in the "Alarm types" setup, then you can not track it in the notifications.
 
 
 # Objects
@@ -60,7 +60,7 @@ Here you can define which alarm levels and types are used for the notifications.
 |Object Name|Description|                                                                       
 |:---:|:---:|
 |JSON|JSON that includes all alarms. Structure: Event, Description,Level,Start Date, Icon, Alarmtype|
-|color|Color code of the hightest available alarm level|
+|color|Color code of the highest available alarm level|
 |htmlToday|HTML Widget code (adjustable in setup)|
 |lastUpdate|Last Update from Meteoalarm|
 |level|Maximum level of available alarms|
@@ -73,7 +73,7 @@ Here you can define which alarm levels and types are used for the notifications.
 ## Objects for each alarm
 These objects are created for each alarm.
 
-|Object Nane|Description|                                                                       
+|Object name|Description|                                                                       
 |:---:|:---:|
 |color|Hex code for alarm - can be adjusted in setup for the various levels|
 |description|Long description of alarm|
@@ -87,8 +87,8 @@ These objects are created for each alarm.
 |link|Link to xml|
 |sender|Who sent the alarm (e.g. Deutscher Wetterdienst")|
 |sent|Date/time when alarm was sent|
-|type|Type of alarm as number (see alarm types above|
-|typeText|Type of alarm in words (see alarm types above|
+|type|Type of alarm as number (see alarm types below)|
+|typeText|Type of alarm in words (see alarm types below)|
 |updateIdentifier|Not relevant|
 
 # Alarm Details
@@ -105,18 +105,18 @@ These objects are created for each alarm.
 |Alarm Type|Description|                                                                       
 |:---:|:---:|
 |1|Wind|
-|2|Snow/Ice|
-|3|Thunder & Lightning|
+|2|Snow and ice|
+|3|Thunderstorm|
 |4|Fog|
 |5|High temperature|
 |6|Low temperature|
-|7|Coast Event|
-|8|Forrest fire|
+|7|Coastal event|
+|8|Forest fire|
 |9|Avalanche|
 |10|Rain|
 |11|Unknown|
-|12|Flood|
-|13|Rain-Flood|
+|12|Flooding|
+|13|Rain flood|
 
 # Supported countries
 * Austria

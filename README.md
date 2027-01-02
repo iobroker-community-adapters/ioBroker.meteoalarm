@@ -9,7 +9,7 @@
 
 meteoalarm Adapter for ioBroker
 ------------------------------------------------------------------------------
-This adapter is pulling weather alarms from https://meteoalarm.org, which includes wind, snow, rain, high and low temperature,etc. This information is available in local language and for detailed regions.
+This adapter is pulling weather alarms from https://meteoalarm.org, which includes wind, snow, rain, high and low temperature, etc. This information is available in local language and for detailed regions.
 
 DISCLAIMER: Time delays between this website and the www.meteoalarm.org website are possible, for the most up to date information about alert levels as published by the participating National Meteorological Services please use https://www.meteoalarm.org. 
 
@@ -25,7 +25,7 @@ Enter the position you want the warnings for, or click on the map in the setting
 
 ## Credits
 
-This adapter would not have been possible without the great work of @jack-blackson (https://github.com/jack-blackson)",
+This adapter would not have been possible without the great work of @jack-blackson (https://github.com/jack-blackson)
 who created pre V4.x.x releases of this adapter.
 
 Bell in icon designed by Freepik from www.flaticon.com
@@ -34,6 +34,7 @@ Bell in icon designed by Freepik from www.flaticon.com
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (@Apollon77) Revised all texts and the translations
 - (copilot) Adapter requires node.js >= 22.22.2 now
 
 <!--
