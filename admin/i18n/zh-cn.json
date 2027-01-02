@@ -28,7 +28,7 @@
     "Choose the alarm levels you want to monitor": "选择要监控的预警级别",
     "Warning level for widget and JSON": "预警状态、小部件和 JSON 的预警级别",
     "Choose alarm types that should be tracked (Widget & JSON)": "选择要读取的预警类型（预警状态、小部件和 JSON）",
-    "Wind": "大风",
+    "Wind": "风",
     "Snow and ice": "冰雪",
     "Lightning and thunder": "雷暴",
     "Fog": "大雾",
