@@ -5,10 +5,10 @@
     "news": {
       "5.0.0": {
         "en": "The adapter was rewritten in TypeScript and the settings use JsonConfig now\nChanged: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button \"Load geocode\" is gone\nThe states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value\nRemoved the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used",
-        "de": "Der Adapter wurde in TypeScript neu geschrieben, die Einstellungen nutzen jetzt JsonConfig\nGeändert: Die Position kann auf einer Karte gewählt werden, und der Adapter bestimmt die Meteoalarm-Region(en) der Position nach dem Speichern selbst - der Button „Geocode laden“ entfällt\nDie States htmlToday, JSON, link, location, color, lastUpdate und notification haben die Rollen html, json, text.url und text statt value\nDie Abhängigkeiten csv-parse, @turf/turf und @sentry/* wurden entfernt; das Sentry-Plugin des js-controllers wird verwendet",
+        "de": "Der Adapter wurde in TypeScript neu geschrieben, die Einstellungen nutzen jetzt JsonConfig\nGeändert: Die Position kann auf einer Karte gewählt werden, und der Adapter bestimmt die Meteoalarm-Region(en) der Position nach dem Speichern selbst - der Button „Geocode laden“ entfällt\nDie Zustände htmlToday, JSON, link, location, color, lastUpdate und notification haben die Rollen html, json, text.url und text statt value\nDie Abhängigkeiten csv-parse, @turf/turf und @sentry/* wurden entfernt; das Sentry-Plugin des js-controllers wird verwendet",
         "ru": "Адаптер переписан на TypeScript, настройки теперь используют JsonConfig\nИзменено: позицию можно выбрать на карте, а адаптер после сохранения сам определяет регион(ы) meteoalarm для этой позиции - кнопка «Загрузите геокод» удалена\nСостояния htmlToday, JSON, link, location, color, lastUpdate и notification имеют роли html, json, text.url и text вместо value\nУдалены зависимости csv-parse, @turf/turf и @sentry/*; используется плагин Sentry из js-controller",
         "pt": "O adaptador foi reescrito em TypeScript e as configurações agora usam JsonConfig\nAlterado: a posição pode ser escolhida em um mapa, e o adaptador determina sozinho a(s) região(ões) do meteoalarm da posição depois de salvar - o botão \"Carregar geocódigo\" foi removido\nOs estados htmlToday, JSON, link, location, color, lastUpdate e notification têm os papéis html, json, text.url e text em vez de value\nRemovidas as dependências csv-parse, @turf/turf e @sentry/*; é usado o plugin Sentry do js-controller",
-        "nl": "De adapter is herschreven in TypeScript en de instellingen gebruiken nu JsonConfig\nGewijzigd: de positie kan op een kaart worden gekozen, en de adapter bepaalt na het opslaan zelf de meteoalarm-regio('s) van de positie - de knop \"Geocode laden\" is verdwenen\nDe states htmlToday, JSON, link, location, color, lastUpdate en notification hebben de rollen html, json, text.url en text in plaats van value\nDe afhankelijkheden csv-parse, @turf/turf en @sentry/* zijn verwijderd; de Sentry-plug-in van js-controller wordt gebruikt",
+        "nl": "De adapter is herschreven in TypeScript en de instellingen gebruiken nu JsonConfig\nGewijzigd: de positie kan op een kaart worden gekozen, en de adapter bepaalt na het opslaan zelf de meteoalarm-regio('s) van de positie - de knop \"Geocode laden\" is verdwenen\nDe toestanden htmlToday, JSON, link, location, color, lastUpdate en notification hebben de rollen html, json, text.url en text in plaats van value\nDe afhankelijkheden csv-parse, @turf/turf en @sentry/* zijn verwijderd; de Sentry-plug-in van js-controller wordt gebruikt",
         "fr": "L'adaptateur a été réécrit en TypeScript et les paramètres utilisent désormais JsonConfig\nModifié : la position peut être choisie sur une carte, et l'adaptateur détermine lui-même la ou les régions meteoalarm de la position après l'enregistrement - le bouton « Charger le géocodage » a disparu\nLes états htmlToday, JSON, link, location, color, lastUpdate et notification ont les rôles html, json, text.url et text au lieu de value\nSuppression des dépendances csv-parse, @turf/turf et @sentry/* ; le plugin Sentry de js-controller est utilisé",
         "it": "L'adattatore è stato riscritto in TypeScript e le impostazioni ora usano JsonConfig\nModificato: la posizione può essere scelta su una mappa, e l'adattatore determina da solo la regione o le regioni meteoalarm della posizione dopo il salvataggio - il pulsante \"Carica il geocodice\" è stato rimosso\nGli stati htmlToday, JSON, link, location, color, lastUpdate e notification hanno i ruoli html, json, text.url e text invece di value\nRimosse le dipendenze csv-parse, @turf/turf e @sentry/*; viene usato il plugin Sentry di js-controller",
         "es": "El adaptador se reescribió en TypeScript y la configuración ahora usa JsonConfig\nCambiado: la posición se puede elegir en un mapa, y el adaptador determina por sí mismo la(s) región(es) de meteoalarm de la posición después de guardar - el botón «Cargar código geográfico» ya no existe\nLos estados htmlToday, JSON, link, location, color, lastUpdate y notification tienen los roles html, json, text.url y text en lugar de value\nSe eliminaron las dependencias csv-parse, @turf/turf y @sentry/*; se usa el plugin Sentry de js-controller",
@@ -109,17 +109,17 @@
       "zh-cn": "Meteoalarm"
     },
     "desc": {
-      "en": "Extreme weather warnings for all european countries from meteoalarm.org",
+      "en": "Extreme weather warnings for all European countries from meteoalarm.org",
       "de": "Extremwetterwarnungen für alle europäischen Länder von meteoalarm.org",
-      "ru": "Экстремальные предупреждения о погоде для всех европейских стран от Frankfurtalarm.org",
-      "pt": "Avisos meteorológicos extremos para todos os países europeus de meteoalarm.org",
-      "nl": "Extreme weer waarschuwingen voor alle Europese landen van meteoalarm.org",
-      "fr": "Avertissements météorologiques extrêmes pour tous les pays européens de metealarm.org",
-      "it": "Avvertenze meteorologiche estreme per tutti i paesi europei da meteoalarm.org",
-      "es": "Extremas advertencias meteorológicas para todos los países europeos desde meteoalarm.org",
-      "pl": "Ekstremalne ostrzeżenia pogodowe dla wszystkich krajów europejskich z meteoalarm.org",
-      "uk": "Екстремальні погодні попередження для всіх країн Європи з метеоризмом.org",
-      "zh-cn": "欧洲所有国家的极端天气警报来自meteoalarm.org"
+      "ru": "Предупреждения об экстремальной погоде для всех европейских стран с meteoalarm.org",
+      "pt": "Avisos de tempo extremo para todos os países europeus, do meteoalarm.org",
+      "nl": "Waarschuwingen voor extreem weer voor alle Europese landen van meteoalarm.org",
+      "fr": "Alertes aux phénomènes météo extrêmes pour tous les pays européens, issues de meteoalarm.org",
+      "it": "Allerte per eventi meteo estremi per tutti i paesi europei da meteoalarm.org",
+      "es": "Avisos de fenómenos meteorológicos extremos para todos los países europeos, de meteoalarm.org",
+      "pl": "Ostrzeżenia przed ekstremalnymi zjawiskami pogodowymi dla wszystkich krajów europejskich z meteoalarm.org",
+      "uk": "Попередження про екстремальну погоду для всіх країн Європи з meteoalarm.org",
+      "zh-cn": "来自 meteoalarm.org 的欧洲所有国家极端天气预警"
     },
     "authors": [
       "Jack <blacksonj7@gmail.com>",
